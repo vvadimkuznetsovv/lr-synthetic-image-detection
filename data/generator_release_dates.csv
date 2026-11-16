@@ -1,0 +1,37 @@
+model,release_month,confidence,note
+dalle-3,2023-10,exact,DALL·E 3 в ChatGPT – октябрь 2023
+midjourney-6,2023-12,exact,V6 alpha – 21.12.2023
+sdxl,2023-07,exact,SDXL 1.0 – 26.07.2023 (в метаданных OpenFake стоит заглушка 2024-01)
+playground-v2.5-1024px-aesthetic,2024-02,exact,16.02.2024
+recraft-v2,2024-03,approx,Recraft V2 (20B) – начало 2024; точный месяц не опубликован
+kolors-v1.0,2024-07,exact,Kolors – 06.07.2024
+flux.1-dev,2024-08,exact,FLUX.1 – 01.08.2024 (в OpenFake заглушка 2024-01)
+flux.1-schnell,2024-08,exact,FLUX.1 – 01.08.2024 (в OpenFake заглушка 2024-01)
+mystic,2024-08,approx,Freepik Mystic – август 2024 (в OpenFake заглушка 2024-01)
+ideogram-2.0,2024-08,exact,21.08.2024 (в OpenFake unknown)
+imagen-3.0-002,2025-02,approx,Imagen 3 – август 2024; ревизия generate-002 – февраль 2025
+flux-1.1-pro,2024-10,exact,FLUX1.1 [pro] – 02.10.2024 (в OpenFake 2025-01)
+sd-3.5,2024-10,exact,Stable Diffusion 3.5 – 22.10.2024 (в OpenFake заглушка 2024-01)
+grok-2-image-1212,2024-12,exact,Aurora в Grok – декабрь 2024
+aurora-20-1-25,2025-01,approx,по имени модели (20.01.2025); в OpenFake unknown
+ideogram-3.0,2025-03,exact,26.03.2025
+gpt-image-1,2025-04,exact,API – 23.04.2025 (в ChatGPT – 25.03.2025)
+hidream-i1-full,2025-04,exact,HiDream-I1 – апрель 2025 (в OpenFake заглушка 2024-01)
+midjourney-7,2025-04,exact,V7 alpha – 03.04.2025
+chroma,2025-05,approx,Chroma (lodestones) – первая половина 2025; месяц по репозиторию не зафиксирован
+imagen-4.0,2025-05,exact,Google I/O – 20.05.2025
+qwen-image,2025-08,exact,04.08.2025
+nano-banana,2025-08,exact,Gemini 2.5 Flash Image – 26.08.2025
+seedream-v4.0,2025-09,exact,09.09.2025
+nano-banana-pro,2025-11,exact,Gemini 3 Pro Image – 20.11.2025 (в OpenFake 2026-01/02)
+flux.2-dev,2025-11,exact,FLUX.2 – 25.11.2025
+z-image-turbo,2025-11,exact,Z-Image – ноябрь 2025
+seedream-v4.5,2025-12,approx,декабрь 2025
+gpt-image-1.5,2025-12,approx,GPT Image 1.5 – декабрь 2025 (в OpenFake 2026-01/02)
+flux.2-klein-4b,2026-01,openfake-metadata,по метаданным OpenFake (2026-01-14)
+flux.2-klein-9b,2026-01,openfake-metadata,по метаданным OpenFake (2026-01-14)
+nano-banana-2,2026-02,approx,Gemini 3.1 Flash Image – конец февраля 2026 (в OpenFake 2026-03)
+seedream-v5.0,2026-03,openfake-metadata,по метаданным OpenFake
+ernie-image,2026-04,openfake-metadata,по метаданным OpenFake
+ernie-image-turbo,2026-04,openfake-metadata,по метаданным OpenFake
+gpt-image-2,2026-04,openfake-metadata,по метаданным OpenFake

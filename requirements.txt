@@ -1,0 +1,24 @@
+# Versions used to obtain the published results: Python 3.12.3, torch 2.14.0+cu126, torchvision 0.29.0,
+# numpy 2.5.2, scipy 1.18.1, scikit-learn 1.9.1, pillow 12.3.0, open_clip_torch 3.3.0, diffusers 0.40.0,
+# transformers 5.17.0, pyarrow 25.0.1.
+# SPAI runs in a separate environment (timm 0.4.12, yacs); its interpreter is given by SPAI_PYTHON.
+numpy
+scipy>=1.12
+scikit-learn
+pyyaml
+pillow
+matplotlib
+pandas
+pyarrow
+joblib
+threadpoolctl
+torch
+torchvision
+open_clip_torch
+transformers
+diffusers
+accelerate
+sentencepiece
+protobuf
+huggingface_hub
+pytest

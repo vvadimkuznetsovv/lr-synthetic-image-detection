@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+data/*
+!data/generator_release_dates.csv
+runs/
+results/
+*.pt
+*.pth
+*.npz
+*.npy
+.venv/

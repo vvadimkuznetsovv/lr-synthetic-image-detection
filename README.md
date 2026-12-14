@@ -59,7 +59,7 @@ run on CPU.
 ## Revision 1 (r1)
 
 Version 2 of the Zenodo deposit holds the scores and per-image likelihood ratios of the revision:
-<DOI of version 2>. In r1 the no-downscaling variant becomes the main one. New and changed scripts
+<https://doi.org/10.5281/zenodo.25211468>. In r1 the no-downscaling variant becomes the main one. New and changed scripts
 (launchers read `LRSID_DATA`; the deposit directory is passed as `LRSID_DEPOSIT` or `--deposit`):
 
 - `run-kd1-r1-gpu.sh` – GPU scores that were missing for the no-downscaling variant: authors' images through the four

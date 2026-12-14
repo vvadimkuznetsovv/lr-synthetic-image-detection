@@ -56,6 +56,32 @@ revisions listed in `manifest.yaml` of the deposit; the SPAI detector needs a se
 Each script has a docstring with its arguments; the GPU steps expect one or several CUDA cards, the LR systems
 run on CPU.
 
+## Revision 1 (r1)
+
+Version 2 of the Zenodo deposit holds the scores and per-image likelihood ratios of the revision:
+<DOI of version 2>. In r1 the no-downscaling variant becomes the main one. New and changed scripts
+(launchers read `LRSID_DATA`; the deposit directory is passed as `LRSID_DEPOSIT` or `--deposit`):
+
+- `run-kd1-r1-gpu.sh` – GPU scores that were missing for the no-downscaling variant: authors' images through the four
+  published detectors, re-compressed authentic frames, ResNet-50 retrained without downscaling (weights saved), CLIP
+  features for UnivFD, five more ResNet-50 seeds. One card (`GPU=<n>`).
+- `run-kd1-r1-followup.sh` – one-image batches for B-Free and Corvi 2023 on the re-compressed frames, then the CPU
+  recomputation below.
+- `kd1_r1_gpu_calc.py` – CPU recomputation on the new scores: 28 own generators (tables with the six systems), examples of a
+  new generator from another source, pooled calibration on authors' images, re-compressed authentic frames, UnivFD,
+  held-out validation parts, five splits, 50 calibration resamples.
+- `kd1_r1_gpu_summary.py` – summary of `kd1_r1_gpu_calc.py` as supplement tables.
+- `run-kd1-r1-pool-platt.sh` – Platt calibration on the authors' pool without downscaling.
+- `run-kd1-r1-nr.sh`, `kd1_r1_nr.py` – CPU numbers for the no-downscaling variant from saved scores and LR: median Cllr
+  intervals and worst cases, equality of variances (ROC slope), corrections with and without ELUB bounds, share of OpenFake
+  in H1, control variants of pooled calibration.
+- `kd1_r1_tables.py` – tables and numbers of the main text for the no-downscaling variant, read from `results/`.
+- `kd1_r1_binormal_sens.py` – sensitivity of the binormal AUC*: unequal variances and logistic distributions.
+- `kd1_r1_sizes.py` – source image sizes and aspect ratios per group, from the deposit tables.
+- `plot_kd1_r1_figures.py` – the two added figures (introduction, scheme of the validation procedure).
+- `kd1_final_rule.py` (updated) – decision rule with six configurations (adds the no-downscaling pool of authors' images).
+- `plot_kd_article_figures.py` (updated) – Tippett curves, AUC-Cllr and own-vs-OpenFake figures for the no-downscaling variant.
+
 ## Not distributed
 
 NTIRE, OpenFake and RAISE images, detector and generator weights, and the code of the published detectors.

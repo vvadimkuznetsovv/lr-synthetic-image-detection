@@ -2,8 +2,8 @@
 """
 Статья 1 КД, решающее правило раздела 6: чувствительность и допущения (по сводным JSON, 25 новых генераторов).
 
-  1. Число неудач k (Cllr > τ) при τ = 0,8; 0,9; 0,95; 1 для изотонической калибровки и калибровки Платта в пяти
-     конфигурациях таблицы 8. Для каждого k: двусторонняя 95%-я граница Клоппера–Пирсона p⁺ (уровень 0,975, формула (8)),
+  1. Число неудач k (Cllr > τ) при τ = 0,8; 0,9; 0,95; 1 для изотонической калибровки и калибровки Платта в шести
+     конфигурациях (таблица 8 статьи и табл. П12.12). Для каждого k: двусторонняя 95%-я граница Клоппера–Пирсона p⁺ (уровень 0,975, формула (8)),
      односторонняя 95%-я граница (уровень 0,95) и нижние границы доли неудач.
   2. Три исхода для каждой системы при p₀: допущена (верхняя граница ≤ p₀); непригодность показана (нижняя граница > p₀);
      данных недостаточно.
@@ -14,7 +14,7 @@
   5. Зависимые генераторы: неудачи с общей долей p и внутриклассовой корреляцией ρ (бета-биномиальная модель);
      вероятность допуска системы, у которой истинная доля неудач равна p₀ или выше.
 
-Запуск: python scripts/kd1_final_rule.py --out results/kd1_v3/final/c3
+Запуск: python scripts/kd1_final_rule.py --out results/kd1_r1/rule  (поданная редакция: results/kd1_v3/final/c3, пять конфигураций)
 """
 from __future__ import annotations
 
@@ -35,8 +35,10 @@ REMOVED = "nano-banana"
 SYS = [("CLIP-ЛК", "kd1v4/kd1_crop_%s.json", "crop", "kd1_crop_%s.json"), ("ResNet-50", "kd1v5_strong/kd1_strong_%s.json", "strong", "kd1_strong_%s.json"),
        ("Community Forensics", "kd1_commfor/kd1_strong_%s.json", "commfor", "kd1_strong_%s.json"), ("Corvi 2023", "kd1_corvi/kd1_strong_%s.json", "corvi", "kd1_strong_%s.json"),
        ("Cozzolino 2024", "kd1_clipdet/kd1_strong_%s.json", "clipdet", "kd1_strong_%s.json"), ("B-Free", "kd1_bfree/kd1_strong_%s.json", "bfree", "kd1_strong_%s.json")]
-COLS = ("основной, калибровка NTIRE", "основной, выборка OpenFake", "основной, выборка из другого источника",
-        "без уменьшения, калибровка NTIRE", "без уменьшения, выборка OpenFake")
+# «с уменьшением» – вариант, бывший основным в поданной редакции; столбец 5 (без уменьшения, выборка из изображений
+# авторов) добавлен в редакции r1: оценки results/kd1_r1/gpu (ResNet-50 – повторное обучение r1).
+COLS = ("с уменьшением, калибровка NTIRE", "с уменьшением, выборка OpenFake", "с уменьшением, выборка из другого источника",
+        "без уменьшения, калибровка NTIRE", "без уменьшения, выборка OpenFake", "без уменьшения, выборка из другого источника")
 CAL = {"iso": "изотоническая", "platt": "Платта"}
 TAUS = (0.8, 0.9, 0.95, 1.0)
 P0 = (0.10, 0.20, 0.30)
@@ -90,8 +92,10 @@ def column(s, lab, cal):
     if lab in (COLS[0], COLS[3]):
         g = rows(s[1] % cal if lab == COLS[0] else f"kd1_v3/extra/no_resize/{k}/" + s[3] % cal)
         return {n: r["cllr_bounded"] for n, r in g.items()}, {n: r["cllr_min_bounded"] for n, r in g.items()}
+    own_nr = (f"kd1_r1/pooled_nr/pooled_crop_ownpool_iso.json" if k == "crop" else f"kd1_r1/gpu/calc/pool/{k}/pooled_{k}_ownpool_iso.json") \
+        if cal == "iso" else f"kd1_r1/gpu/calc/pool_platt/{k}/pooled_{k}_ownpool_platt.json"
     p = {COLS[1]: f"kd1_v3/pooled_raw/pooled_{k}_{cal}.json", COLS[2]: f"kd1_v3/pooled_raw/pooled_{k}_ownpool_{cal}.json",
-         COLS[4]: f"kd1_v3/extra/no_resize/{k}/pooled_{k}_{cal}.json"}[lab]
+         COLS[4]: f"kd1_v3/extra/no_resize/{k}/pooled_{k}_{cal}.json", COLS[5]: own_nr}[lab]
     return pool(p), None
 
 

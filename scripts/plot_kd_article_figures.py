@@ -2,14 +2,18 @@
 """
 Рисунки статьи из JSON результатов.
 
-kd_tippett (рис. 1) – графики Типпетта CLIP-ЛК (вырезка, изотоническая калибровка): обучающие генераторы и три
-  новых. Нужна покадровая выгрузка LR (e_kd1_generator_shift.py --dump-lr; npz в git не хранится, берётся с
-  сервера: $LRSID_DATA/runs/kd1v4/kd1_crop_iso_lr.npz, 250 КБ); без неё рисунок пропускается.
-kd_auc_vs_cllr (рис. 2) – а) Cllr (LR ограничены ELUB) и AUC по 25 новым генераторам OpenFake у шести систем,
-  малые панели с общими осями: видны все генераторы, в том числе с AUC < 0,5; б) AUC* по бинормальной модели
-  и в опыте при обоих вариантах обработки (results/kd1_*/ и results/kd1_v3/extra/no_resize/).
-kd_own_vs_openfake (рис. 3) – Cllr одной и той же модели на изображениях авторов (results/kd3 и
-  results/kd3_<часть>) и в OpenFake: CLIP-ЛК и ResNet-50.
+После рецензии (r1) основным стал вариант без уменьшения: рисунки Типпетта и панель а) рис. AUC–Cllr строятся по нему.
+
+kd_tippett (рис. 3 в редакции r1) – графики Типпетта CLIP-ЛК (без уменьшения, изотоническая калибровка): обучающие
+  генераторы и три новых. Нужна покадровая выгрузка LR (e_kd1_generator_shift.py --dump-lr; npz в git не хранится,
+  лежит в $LRSID_DATA/runs/kd1_v3/no_resize/crop/kd1_crop_iso_lr.npz, локально – results/kd1_r1/kd1_crop_nr_iso_lr.npz);
+  без неё рисунок пропускается.
+kd_auc_vs_cllr (рис. 4) – а) Cllr (LR ограничены ELUB) и AUC по 25 новым генераторам OpenFake у шести систем без
+  уменьшения, малые панели с общими осями: видны все генераторы, в том числе с AUC < 0,5; б) AUC* по бинормальной
+  модели и в опыте при обоих вариантах обработки (results/kd1_v3/extra/no_resize/ и results/kd1_*/).
+kd_own_vs_openfake (рис. 5) – Cllr одной и той же модели на изображениях авторов и в OpenFake: CLIP-ЛК и ResNet-50
+  без уменьшения (results/kd1_r1/gpu/calc/own_rows.json, kd1_r1_gpu_calc.py; ResNet-50 – повторное обучение r1);
+  без этого файла – вариант с уменьшением (results/kd3 и results/kd3_<часть>).
 
 Печать журнала чёрно-белая, поэтому ряды различаются формой маркера и штрихом, а цвет только дублирует их.
 Рис. 2 строится сразу в ширину полосы набора A5 (108 мм), кегль 7–8 пт; рис. 1 и 3 шире полосы и при вёрстке
@@ -57,9 +61,9 @@ L = {
                          "FLUX.2 klein 4B": "новая", "FLUX.2 dev": "новая",
                          "Qwen-Image": "новая", "ERNIE-Image": "новая", "Z-Image Turbo": "общий декодер"},
                fake="синтезированные (H₁)", real="подлинные (H₀)", elub="границы ELUB", share="доля LR ≥ x",
-               panels=("а", "б", "в", "г"), a_title="а) Cllr и AUC, основной вариант",
+               panels=("а", "б", "в", "г"), a_title="а) Cllr и AUC, без уменьшения",
                b_title="б) модель и опыт", x_model="AUC* в модели", y_obs="AUC* в опыте",
-               main="основной вариант", noresize="без уменьшения", band="отклонение ±0,03"),
+               main="без уменьшения", noresize="с уменьшением", band="отклонение ±0,03"),
     "en": dict(probe="CLIP linear probe", net="ResNet-50", auc="AUC", cllr="Cllr (LR within ELUB)", refuse="Cllr = 1",
                own_gen="authors' images", openfake="OpenFake",
                kind_tag={"SDXL": "in training", "FLUX.1 dev": "derived", "FLUX.1 schnell": "derived",
@@ -67,9 +71,9 @@ L = {
                          "FLUX.2 klein 4B": "unseen", "FLUX.2 dev": "unseen", "Qwen-Image": "unseen",
                          "ERNIE-Image": "unseen", "Z-Image Turbo": "shared decoder"},
                fake="synthetic (H₁)", real="authentic (H₀)", elub="ELUB bounds", share="proportion LR ≥ x",
-               panels=("a", "b", "c", "d"), a_title="a) Cllr vs AUC, main preprocessing",
+               panels=("a", "b", "c", "d"), a_title="a) Cllr vs AUC, no downscaling",
                b_title="b) model vs experiment", x_model="AUC* in the model", y_obs="AUC* observed",
-               main="main preprocessing", noresize="no downscaling", band="deviation ±0.03"),
+               main="no downscaling", noresize="class-linked downscaling", band="deviation ±0.03"),
 }
 
 
@@ -135,7 +139,7 @@ def fig_auc_star(plt, lab, lang):
         return min(rt, key=lambda x: abs(x - 0.8)), k
 
     small = 7.0
-    fig = plt.figure(figsize=(FIG2_W, 4.95))
+    fig = plt.figure(figsize=(FIG2_W, 4.35))
     top = fig.add_gridspec(2, 3, left=0.105, right=0.985, top=0.925, bottom=0.465, wspace=0.10, hspace=0.30)
     low = fig.add_gridspec(1, 1, left=0.125, right=0.525, top=0.375, bottom=0.075)
     bx = fig.add_subplot(low[0, 0])
@@ -144,7 +148,7 @@ def fig_auc_star(plt, lab, lang):
     for i, (name, base, nr) in enumerate(SYS6):
         col = SLOTS[i]
         title = lab["probe"] if i == 0 else name
-        a, c, tr = rows(base)
+        a, c, tr = rows(os.path.join("kd1_v3", "extra", "no_resize", nr))   # основной вариант r1 – без уменьшения
         s_, k = star(a, c)
         ax = fig.add_subplot(top[i // 3, i % 3], sharex=first, sharey=first)
         first = first or ax
@@ -169,7 +173,7 @@ def fig_auc_star(plt, lab, lang):
         ax.tick_params(labelsize=small, length=2.5, pad=2, labelbottom=i >= 3, labelleft=i % 3 == 0)
         leg.append(plt.Line2D([], [], ls="", marker=MARKS[i], markersize=5.5, markerfacecolor=col, markeredgecolor=INK,
                               markeredgewidth=0.7, label=title))
-        a2, c2, tr2 = rows(os.path.join("kd1_v3", "extra", "no_resize", nr))
+        a2, c2, tr2 = rows(base)                                              # вариант с уменьшением
         s2, _ = star(a2, c2)
         m1, m2 = auc_star(d_of_auc(tr)), auc_star(d_of_auc(tr2))
         bx.plot([m1, m2], [s_, s2], color=INK2, lw=0.8, zorder=2)
@@ -196,14 +200,22 @@ def fig_auc_star(plt, lab, lang):
     return fig
 
 
+OWN_NR = os.path.join(ROOT, "results", "kd1_r1", "gpu", "calc", "own_rows.json")
+
+
 def fig_own_vs_openfake(plt, lab):
-    panels = [("results/kd3/kd3_crop_iso.json", "results/kd1v4/kd1_crop_iso.json", lab["probe"]),
-              ("results/kd3/kd3_strong_iso.json", "results/kd1v5_strong/kd1_strong_iso.json", lab["net"])]
+    """Рис. 5. С r1 – вариант без уменьшения (kd1_r1_gpu_calc.py, own_rows.json; ResNet-50 – повторное обучение r1);
+    без этого файла – прежний вариант с уменьшением."""
+    if os.path.exists(OWN_NR):
+        R = json.load(open(OWN_NR, encoding="utf-8"))
+        panels = [(R["CLIP-ЛК|iso"], lab["probe"]), (R["ResNet-50|iso"], lab["net"])]
+    else:
+        panels = [({"own": own_rows("results/kd3/kd3_crop_iso.json"), "openfake": {r["group"]: r for r in rows_of("results/kd1v4/kd1_crop_iso.json") if r["kind"] not in ("gen+real-shift", "real-shift")}}, lab["probe"]),
+                  ({"own": own_rows("results/kd3/kd3_strong_iso.json"), "openfake": {r["group"]: r for r in rows_of("results/kd1v5_strong/kd1_strong_iso.json") if r["kind"] not in ("gen+real-shift", "real-shift")}}, lab["net"])]
     fig, axes = plt.subplots(1, 2, figsize=(6.0, 3.6), sharey=True)
     ys = list(range(len(TWINS)))[::-1]
-    for ax, (p3, p1, title) in zip(axes, panels):
-        own = own_rows(p3)
-        of = {r["group"]: r for r in rows_of(p1) if r["kind"] not in ("gen+real-shift", "real-shift")}
+    for ax, (src, title) in zip(axes, panels):
+        own, of = src["own"], src["openfake"]
         ax.axvline(1.0, color=INK2, lw=1.0, ls=(0, (4, 3)), zorder=1)
         for y, (g_own, g_of, _) in zip(ys, TWINS):
             a, b = own[g_own]["cllr_bounded"], of[g_of]["cllr_bounded"]
@@ -230,7 +242,8 @@ def fig_tippett(plt, lab, lr_path, lang):
     import numpy as np
     d = np.load(lr_path, allow_pickle=False)
     groups = sorted({k.rsplit("|", 1)[0] for k in d.files})
-    elub = json.load(open(os.path.join(ROOT, "results", "kd1v4", "kd1_crop_iso.json"), encoding="utf-8"))["elub_log10"]
+    elub = json.load(open(os.path.join(ROOT, "results", "kd1_v3", "extra", "no_resize", "crop", "kd1_crop_iso.json"),
+                      encoding="utf-8"))["elub_log10"]
     fig, axes = plt.subplots(2, 2, figsize=(5.8, 4.9), sharex=True, sharey=True)
     xs = np.linspace(-4, 4, 1601)
     for ax, letter, (prefix, ru, en) in zip(axes.ravel(), lab["panels"], TIPPETT):
@@ -265,8 +278,8 @@ def main() -> None:
     ap.add_argument("--lang", default="ru", choices=["ru", "en"])
     ap.add_argument("--formats", default="png,pdf")
     ap.add_argument("--dpi", type=int, default=300)
-    ap.add_argument("--lr-dump", default=os.path.join(ROOT, "results", "kd1v4", "kd1_crop_iso_lr.npz"),
-                    help="покадровая выгрузка LR зонда (кроп, изотоника) для рисунка Типпетта")
+    ap.add_argument("--lr-dump", default=os.path.join(ROOT, "results", "kd1_r1", "kd1_crop_nr_iso_lr.npz"),
+                    help="покадровая выгрузка LR CLIP-ЛК (без уменьшения, изотоническая) для рисунка Типпетта")
     args = ap.parse_args()
     plt = setup_mpl()
     # рис. 1 и 3 шире полосы набора (108 мм) и уменьшаются при вёрстке в 1,35–1,4 раза – кегль крупнее;
